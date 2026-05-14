@@ -1,0 +1,26 @@
+#ifndef macros_h
+#define macros_h
+
+#if defined(__i386__) || defined(_M_IX86) || defined(__x86_64__) || defined(_M_X64)
+    #define IS_X86
+    #pragma message("IS_X86")
+#endif
+
+#if defined(_MSC_VER)
+    #define RESTRICT __restrict
+#elif defined(__GNUC__) || defined(__clang__)
+    #define RESTRICT __restrict__
+#else
+    #define RESTRICT
+#endif
+
+constexpr int Extension_Introducer = 0x21;
+constexpr int Application_Extension_Label = 0xFF;
+constexpr int Image_Separator = 0x2C;
+constexpr int Application_Extension = 0xFF;
+constexpr int Graphic_Control_Label = 0xF9;
+constexpr int Plain_Text_Extension = 0x01;
+constexpr int Comment_Extension_Label = 0xFE;
+constexpr int Trailer = 0x3B;
+
+#endif
